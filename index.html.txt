@@ -1,0 +1,8 @@
+ModernDelivery/
+├── index.html / shop.html / register.html / login.html
+├── offers.html / cart.html / account.html / admin.html
+├── css/style.css
+├── js/products.js / offers.js / registration.js / cart.js
+│    / whatsapp.js / main.js / admin.js
+├── assets/images · assets/icons (ready for uploads)
+└── README.md
