@@ -1,0 +1,8 @@
+function showMessage(el,msg,error=false){el.innerHTML=`<div class="notice ${error?"error":""}">${msg}</div>`;}
+document.getElementById("registerForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();const form=e.currentTarget,el=document.getElementById("formMessage"),data=Object.fromEntries(new FormData(form).entries());
+ if(!/^(?:\+94|0)(?:7\d{8}|[1-9]\d{8})$/.test(data.phone.replace(/\s|-/g,""))){showMessage(el,"Please enter a valid Sri Lankan phone number.",true);return}
+ if(!/^(?:\d{9}[vVxX]|\d{12})$/.test(data.nic.trim())){showMessage(el,"Please enter a valid NIC number.",true);return}
+ try{const r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const out=await r.json();if(!r.ok)throw Error(out.error);showMessage(el,`<b>Registration successful!</b><br>Your ModernDelivery customer number is <b style="font-size:24px"># ${out.registrationNumber}</b><br>Please keep this number safe for future orders.`);form.reset();}catch(err){showMessage(el,err.message+" If you are running the static demo, start the Node server to enable registration.",true)}
+});
+document.getElementById("loginForm")?.addEventListener("submit",async e=>{e.preventDefault();const el=document.getElementById("loginMessage"),data=Object.fromEntries(new FormData(e.currentTarget).entries());try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const out=await r.json();if(!r.ok)throw Error(out.error);location.href="account.html"}catch(err){showMessage(el,err.message,true)}});
